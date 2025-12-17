@@ -1,0 +1,366 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://www.semanticweb.org/percentage_its.owl"
+         xmlns="http://www.semanticweb.org/percentage_its.owl#">
+
+<owl:Ontology rdf:about="http://www.semanticweb.org/percentage_its.owl"/>
+
+<owl:ObjectProperty rdf:about="#hasProblem">
+  <rdfs:domain rdf:resource="#Student"/>
+  <rdfs:range rdf:resource="#Problem"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasSolution">
+  <rdfs:domain rdf:resource="#Problem"/>
+  <rdfs:range rdf:resource="#Solution"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasStep">
+  <rdfs:domain rdf:resource="#Solution"/>
+  <rdfs:range rdf:resource="#Step"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#requiresConcept">
+  <rdfs:domain rdf:resource="#Problem"/>
+  <rdfs:range rdf:resource="#Concept"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#receivesFeedback">
+  <rdfs:domain rdf:resource="#Student"/>
+  <rdfs:range rdf:resource="#Feedback"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasResource">
+  <rdfs:domain rdf:resource="#Concept"/>
+  <rdfs:range rdf:resource="#LearningResource"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#nextStep">
+  <rdfs:domain rdf:resource="#Step"/>
+  <rdfs:range rdf:resource="#Step"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#relatedTo">
+  <rdfs:domain rdf:resource="#Concept"/>
+  <rdfs:range rdf:resource="#Concept"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#problemText">
+  <rdfs:domain rdf:resource="#Problem"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#originalValue">
+  <rdfs:domain rdf:resource="#Problem"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#percentageValue">
+  <rdfs:domain rdf:resource="#Problem"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#correctAnswer">
+  <rdfs:domain rdf:resource="#Problem"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#studentAnswer">
+  <rdfs:domain rdf:resource="#Solution"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#difficultyLevel">
+  <rdfs:domain rdf:resource="#Problem"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#stepDescription">
+  <rdfs:domain rdf:resource="#Step"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#stepOrder">
+  <rdfs:domain rdf:resource="#Step"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#studentName">
+  <rdfs:domain rdf:resource="#Student"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#studentLevel">
+  <rdfs:domain rdf:resource="#Student"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#score">
+  <rdfs:domain rdf:resource="#Student"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#feedbackText">
+  <rdfs:domain rdf:resource="#Feedback"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#resourceContent">
+  <rdfs:domain rdf:resource="#LearningResource"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#isCorrect">
+  <rdfs:domain rdf:resource="#Solution"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#timestamp">
+  <rdfs:domain rdf:resource="#Solution"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Concept">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Problem">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Solution">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Step">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Student">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LearningResource">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Feedback">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#PercentageConcept">
+  <rdfs:subClassOf rdf:resource="#Concept"/>
+</owl:Class>
+
+<owl:Class rdf:about="#DiscountConcept">
+  <rdfs:subClassOf rdf:resource="#Concept"/>
+</owl:Class>
+
+<owl:Class rdf:about="#IncreaseConcept">
+  <rdfs:subClassOf rdf:resource="#Concept"/>
+</owl:Class>
+
+<owl:Class rdf:about="#OriginalPrice">
+  <rdfs:subClassOf rdf:resource="#Concept"/>
+</owl:Class>
+
+<owl:Class rdf:about="#FinalPrice">
+  <rdfs:subClassOf rdf:resource="#Concept"/>
+</owl:Class>
+
+<owl:Class rdf:about="#PercentageChange">
+  <rdfs:subClassOf rdf:resource="#Concept"/>
+</owl:Class>
+
+<owl:Class rdf:about="#DiscountProblem">
+  <rdfs:subClassOf rdf:resource="#Problem"/>
+</owl:Class>
+
+<owl:Class rdf:about="#IncreaseProblem">
+  <rdfs:subClassOf rdf:resource="#Problem"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ReversePercentageProblem">
+  <rdfs:subClassOf rdf:resource="#Problem"/>
+</owl:Class>
+
+<owl:Class rdf:about="#MultiStepProblem">
+  <rdfs:subClassOf rdf:resource="#Problem"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CompleteSolution">
+  <rdfs:subClassOf rdf:resource="#Solution"/>
+</owl:Class>
+
+<owl:Class rdf:about="#PartialSolution">
+  <rdfs:subClassOf rdf:resource="#Solution"/>
+</owl:Class>
+
+<owl:Class rdf:about="#IncorrectSolution">
+  <rdfs:subClassOf rdf:resource="#Solution"/>
+</owl:Class>
+
+<owl:Class rdf:about="#IdentifyValues">
+  <rdfs:subClassOf rdf:resource="#Step"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ConvertPercentageToDecimal">
+  <rdfs:subClassOf rdf:resource="#Step"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CalculateChange">
+  <rdfs:subClassOf rdf:resource="#Step"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ApplyChange">
+  <rdfs:subClassOf rdf:resource="#Step"/>
+</owl:Class>
+
+<owl:Class rdf:about="#VerifyAnswer">
+  <rdfs:subClassOf rdf:resource="#Step"/>
+</owl:Class>
+
+<owl:Class rdf:about="#BeginnerStudent">
+  <rdfs:subClassOf rdf:resource="#Student"/>
+</owl:Class>
+
+<owl:Class rdf:about="#IntermediateStudent">
+  <rdfs:subClassOf rdf:resource="#Student"/>
+</owl:Class>
+
+<owl:Class rdf:about="#AdvancedStudent">
+  <rdfs:subClassOf rdf:resource="#Student"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Tutorial">
+  <rdfs:subClassOf rdf:resource="#LearningResource"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Example">
+  <rdfs:subClassOf rdf:resource="#LearningResource"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Hint">
+  <rdfs:subClassOf rdf:resource="#LearningResource"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Explanation">
+  <rdfs:subClassOf rdf:resource="#LearningResource"/>
+</owl:Class>
+
+<owl:Class rdf:about="#PositiveFeedback">
+  <rdfs:subClassOf rdf:resource="#Feedback"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CorrectiveFeedback">
+  <rdfs:subClassOf rdf:resource="#Feedback"/>
+</owl:Class>
+
+<owl:Class rdf:about="#EncouragingFeedback">
+  <rdfs:subClassOf rdf:resource="#Feedback"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#DiscountProblem_1">
+  <rdf:type rdf:resource="#DiscountProblem"/>
+  <requiresConcept rdf:resource="#PercentageConcept_1"/>
+  <requiresConcept rdf:resource="#DiscountConcept_1"/>
+  <problemText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A shirt costs $50. There is a 20% discount. What is the final price?</problemText>
+  <originalValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</originalValue>
+  <percentageValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">20.0</percentageValue>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">40.0</correctAnswer>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Beginner</difficultyLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#IncreaseProblem_1">
+  <rdf:type rdf:resource="#IncreaseProblem"/>
+  <requiresConcept rdf:resource="#PercentageConcept_1"/>
+  <requiresConcept rdf:resource="#IncreaseConcept_1"/>
+  <problemText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A product costs $80. The price increases by 15%. What is the new price?</problemText>
+  <originalValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">80.0</originalValue>
+  <percentageValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.0</percentageValue>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">92.0</correctAnswer>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Intermediate</difficultyLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ReverseProblem_1">
+  <rdf:type rdf:resource="#ReversePercentageProblem"/>
+  <problemText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">After a 25% discount, an item costs $60. What was the original price?</problemText>
+  <originalValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">80.0</originalValue>
+  <percentageValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">25.0</percentageValue>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">80.0</correctAnswer>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Advanced</difficultyLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Student_1">
+  <rdf:type rdf:resource="#BeginnerStudent"/>
+  <studentName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">John Doe</studentName>
+  <studentLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Beginner</studentLevel>
+  <score rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</score>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Tutorial_1">
+  <rdf:type rdf:resource="#Tutorial"/>
+  <resourceContent rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Understanding Percentages: A percentage is a way of expressing a number as a fraction of 100...</resourceContent>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DiscountConcept_1">
+  <rdf:type rdf:resource="#DiscountConcept"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#IncreaseConcept_1">
+  <rdf:type rdf:resource="#IncreaseConcept"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PercentageConcept_1">
+  <rdf:type rdf:resource="#PercentageConcept"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PositiveFeedback_1">
+  <rdf:type rdf:resource="#PositiveFeedback"/>
+  <feedbackText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Excellent work! You've solved the problem correctly.</feedbackText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CorrectiveFeedback_1">
+  <rdf:type rdf:resource="#CorrectiveFeedback"/>
+  <feedbackText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Not quite right. Remember to convert the percentage to a decimal first.</feedbackText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Step_1">
+  <rdf:type rdf:resource="#IdentifyValues"/>
+  <nextStep rdf:resource="#Step_2"/>
+  <stepDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Identify the original value and percentage</stepDescription>
+  <stepOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</stepOrder>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Step_2">
+  <rdf:type rdf:resource="#ConvertPercentageToDecimal"/>
+  <nextStep rdf:resource="#Step_3"/>
+  <stepDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Convert percentage to decimal by dividing by 100</stepDescription>
+  <stepOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</stepOrder>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Step_3">
+  <rdf:type rdf:resource="#CalculateChange"/>
+  <nextStep rdf:resource="#Step_4"/>
+  <stepDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Calculate the amount of change</stepDescription>
+  <stepOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</stepOrder>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Step_4">
+  <rdf:type rdf:resource="#ApplyChange"/>
+  <nextStep rdf:resource="#Step_5"/>
+  <stepDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Apply the change to get final answer</stepDescription>
+  <stepOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</stepOrder>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Step_5">
+  <rdf:type rdf:resource="#VerifyAnswer"/>
+  <stepDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Verify the answer makes sense</stepDescription>
+  <stepOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</stepOrder>
+</owl:NamedIndividual>
+
+
+</rdf:RDF>
